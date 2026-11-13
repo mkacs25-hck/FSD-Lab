@@ -26,6 +26,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import Bars from "@/components/bars";
 import Gate from "@/components/gate";
+import { ShareReport } from "@/components/share-report";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { api, inp } from "@/lib/api";
 
@@ -796,6 +797,14 @@ function Calculator() {
                 )}
               </SectionCard>
             </div>
+
+            <SectionCard
+              icon={Sparkles}
+              title="Share your report"
+              description="Post your results as an image on Instagram, Facebook, WhatsApp and more."
+            >
+              <ShareReport month={month} result={res} />
+            </SectionCard>
 
             <SectionCard
               icon={Activity}
