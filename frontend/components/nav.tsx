@@ -19,6 +19,7 @@ import { useState } from "react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import { ThemeSwitcher } from "./theme-switcher";
 
 const NAV_ENTRIES = {
   home: {
@@ -115,6 +116,7 @@ export default function Nav({ items = ["calculator", "history"], showAuth = true
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
+          <ThemeSwitcher />
           {showAuth && !isPending && !user && (
             <>
               <Link
