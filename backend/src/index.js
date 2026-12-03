@@ -1,3 +1,4 @@
+import { calcInputSchema, validate } from "./validation.js";
 import { apiReference } from "@scalar/express-api-reference";
 import cors from "cors";
 import express from "express";
@@ -36,7 +37,7 @@ app.use("/docs", apiReference({ content: spec }));
 app.get("/openapi.json", (_, res) => res.json(spec));
 
 app.get("/api/benchmarks", (_, res) => res.json(benchmarks));
-app.post("/api/calculate", (req, res) => res.json(calculate(req.body)));
+app.post("/api/calculate", validate(calcInputSchema), (req, res) => res.json(calculate(req.body)));
 
 app.get("/api/footprints", requireUser, async (req, res) =>
   res.json(await Footprint.find({ userId: req.userId }).sort({ month: 1 })),
